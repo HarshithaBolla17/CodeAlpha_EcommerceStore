@@ -1,0 +1,59 @@
+<% title = 'Checkout — The Corner Store' %>
+<%- include('partials/header') %>
+
+  <section class="form-section">
+    <div class="form-card wide">
+      <h1>Checkout</h1>
+      <p class="form-subtitle">Enter your shipping details to complete your order.</p>
+
+      <% if (error) { %>
+        <div class="alert"><%= error %></div>
+      <% } %>
+
+      <div class="order-summary-box" style="margin-bottom: 28px;">
+        <% cartDetails.forEach(function(item) { %>
+          <div class="order-row">
+            <span><%= item.name %> &times; <%= item.quantity %></span>
+            <span>$<%= item.subtotal.toFixed(2) %></span>
+          </div>
+        <% }) %>
+        <div class="order-row" style="font-weight: 700;">
+          <span>Total</span>
+          <span>$<%= total.toFixed(2) %></span>
+        </div>
+      </div>
+
+      <form method="POST" action="/checkout">
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" name="fullName" required>
+        </div>
+        <div class="form-group">
+          <label for="address">Street Address</label>
+          <input type="text" id="address" name="address" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="city">City</label>
+            <input type="text" id="city" name="city" required>
+          </div>
+          <div class="form-group">
+            <label for="postalCode">Postal Code</label>
+            <input type="text" id="postalCode" name="postalCode" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="country">Country</label>
+          <input type="text" id="country" name="country" required>
+        </div>
+
+        <p class="form-subtitle" style="text-align: left; margin-top: -4px;">
+          This is a demo store — no real payment is processed. Placing the order will simply confirm it.
+        </p>
+
+        <button type="submit" class="btn btn-primary btn-full">Place Order — $<%= total.toFixed(2) %></button>
+      </form>
+    </div>
+  </section>
+
+<%- include('partials/footer') %>

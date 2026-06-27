@@ -1,0 +1,52 @@
+<% title = product.name + ' — The Corner Store' %>
+<%- include('partials/header') %>
+
+  <section class="detail-section">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="/">Shop</a> / <%= product.category %> / <%= product.name %>
+      </div>
+
+      <div class="detail-grid">
+        <div class="detail-image">
+          <% if (product.image) { %>
+            <img src="<%= product.image %>" alt="<%= product.name %>" class="product-photo" onerror="this.onerror=null; this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="product-photo-fallback" style="display:none;"><%= product.name %></div>
+          <% } else { %>
+            <%= product.name %>
+          <% } %>
+          <span class="price-stamp">$<%= product.price.toFixed(2) %></span>
+        </div>
+
+        <div>
+          <div class="detail-category"><%= product.category %></div>
+          <h1 class="detail-name"><%= product.name %></h1>
+          <div class="detail-price">$<%= product.price.toFixed(2) %></div>
+          <p class="detail-description"><%= product.description %></p>
+
+          <% if (product.stock === 0) { %>
+            <p class="stock-note out">This item is currently out of stock.</p>
+            <button class="btn btn-outline" disabled>Out of Stock</button>
+          <% } else { %>
+            <% if (product.stock <= 5) { %>
+              <p class="stock-note low">Only <%= product.stock %> left in stock — order soon.</p>
+            <% } else { %>
+              <p class="stock-note"><%= product.stock %> in stock</p>
+            <% } %>
+
+            <form method="POST" action="/cart/add">
+              <input type="hidden" name="productId" value="<%= product.id %>">
+              <input type="hidden" name="redirectTo" value="/product/<%= product.id %>">
+              <div class="qty-row">
+                <label for="quantity">Quantity</label>
+                <input type="number" id="quantity" name="quantity" value="1" min="1" max="<%= product.stock %>" class="qty-input">
+              </div>
+              <button type="submit" class="btn btn-primary">Add to Cart</button>
+            </form>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<%- include('partials/footer') %>

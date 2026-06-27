@@ -1,0 +1,31 @@
+<% title = 'Log In — The Corner Store' %>
+<%- include('partials/header') %>
+
+  <section class="form-section">
+    <div class="form-card">
+      <h1>Welcome back</h1>
+      <p class="form-subtitle">Log in to continue shopping.</p>
+
+      <% if (error) { %>
+        <div class="alert"><%= error %></div>
+      <% } %>
+
+      <form method="POST" action="/login">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Log In</button>
+      </form>
+
+      <p class="form-footer-link">
+        Don't have an account? <a href="/register">Sign up</a>
+      </p>
+    </div>
+  </section>
+
+<%- include('partials/footer') %>
